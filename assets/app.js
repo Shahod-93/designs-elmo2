@@ -5,7 +5,7 @@
   'use strict';
 
   const SB_URL = 'https://lishvwjlcgtongoaikht.supabase.co';
-  const SB_KEY = 'sb_publishable_t9cz8LrYyP6UJXUmZZtaQw_qjigxa5J';
+  const SB_KEY = 'sb_publishable_tZ0DryckY0_AwlmXAy4Ngw__K2KixcO';
   const ADMIN_EMAIL = 's89005215@gmail.com';
   const BUCKET = 'portfolio';
   const USE_TRANSFORM = false;          // Supabase image resizing for the grid
