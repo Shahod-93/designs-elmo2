@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Designs Elmo2 — تصميم جرافيك وسوشيال ميديا</title>
+<meta name="description" content="Designs Elmo2 — تصميم جرافيك وسوشيال ميديا: بوستات، هويات بصرية، دعوات، كروت شخصية، وأغلفة. شغل بجودة عالية وجاهز للنشر.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Designs Elmo2 — تصميم جرافيك وسوشيال ميديا">
+<meta property="og:description" content="بوستات، هويات، دعوات، كروت، وأغلفة — شغل بجودة عالية وجاهز للنشر.">
+<meta property="og:image" content="https://lishvwjlcgtongoaikht.supabase.co/storage/v1/object/public/portfolio/works/w01.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='bold' fill='%23f5f2ec' text-anchor='middle'%3EE2%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/rubik-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<a class="skip" href="#work">تخطَّ إلى الأعمال</a>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true">E2</span>
+    <span class="brand-name">Designs Elmo2</span>
+  </a>
+  <nav class="nav">
+    <a href="#work">الأعمال</a>
+    <a href="#about">عني</a>
+    <a href="#contact">تواصل</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="hero-kicker" id="heroKicker">جرافيك ديزاين · سوشيال ميديا · مونتاج</p>
+    <h1 class="hero-title">
+      <span class="hero-line hero-line-1">Designs</span>
+      <span class="hero-line hero-line-2">Elmo<span class="hero-num">2</span></span>
+    </h1>
+    <p class="hero-sub" id="heroSub">بوستات، هويات، دعوات وكروت — شغل بيبان، وجودة تتحسّ.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="#work">شوف الأعمال</a>
+      <a class="btn btn-ghost" href="#contact">اطلب تصميم</a>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+</section>
+
+<main>
+  <section class="work" id="work">
+    <div class="section-head">
+      <h2 class="section-title">مختارات من الشغل</h2>
+      <p class="section-meta" id="workCount"></p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>مفيش أعمال منشورة لحد الآن.</p>
+    <noscript><p class="empty">الموقع محتاج JavaScript عشان يعرض الأعمال.</p></noscript>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-inner">
+      <h2 class="section-title">عني</h2>
+      <p class="about-text" id="aboutText"></p>
+      <ul class="chips" id="chips">
+        <li>سوشيال ميديا</li>
+        <li>هوية بصرية</li>
+        <li>دعوات</li>
+        <li>كروت شخصية</li>
+        <li>أغلفة</li>
+        <li>مونتاج فيديو</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <h2 class="contact-title">عندك فكرة؟<br>خلّينا ننفّذها.</h2>
+      <div class="contact-actions" id="contactActions"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-brand">Designs Elmo2</span>
+    <span class="footer-note">© <span id="year">2026</span> — كل الحقوق محفوظة</span>
+    <button class="admin-link" id="adminLink" type="button">إدارة</button>
+  </div>
+</footer>
+
+<!-- ===== Lightbox ===== -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lbClose" type="button" aria-label="إغلاق">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="السابق">›</button>
+  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="التالي">‹</button>
+  <div class="lb-stage" id="lbStage"></div>
+  <div class="lb-caption">
+    <p class="lb-cat" id="lbCat"></p>
+    <h3 class="lb-title" id="lbTitle"></h3>
+    <p class="lb-desc" id="lbDesc"></p>
+  </div>
+</div>
+
+<!-- ===== Edit bar ===== -->
+<div class="editbar" id="editbar" hidden>
+  <span class="editbar-label"><span class="dot"></span> وضع التعديل</span>
+  <div class="editbar-actions">
+    <button class="ebtn ebtn-solid" id="btnAdd" type="button">+ عمل جديد</button>
+    <button class="ebtn" id="btnSite" type="button">بيانات الصفحة</button>
+    <button class="ebtn" id="btnSocial" type="button">روابط التواصل</button>
+    <button class="ebtn ebtn-quiet" id="btnLogout" type="button">خروج</button>
+  </div>
+</div>
+
+<!-- ===== Login sheet ===== -->
+<div class="overlay" id="loginOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <button class="sheet-x" type="button" data-close-login aria-label="إغلاق">✕</button>
+    <h3 id="loginTitle">دخول التعديل</h3>
+    <p class="sheet-sub">اكتبي كلمة السر عشان تقدري تعدّلي الموقع.</p>
+    <form id="loginForm" autocomplete="on">
+      <label class="field">
+        <span>كلمة السر</span>
+        <input type="password" id="pw" autocomplete="current-password" required>
+      </label>
+      <p class="form-error" id="loginError" hidden></p>
+      <button class="btn btn-solid btn-block" type="submit" id="loginBtn">دخول</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== Project editor ===== -->
+<div class="overlay" id="editorOverlay" hidden>
+  <div class="sheet sheet-wide" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <button class="sheet-x" type="button" data-close-editor aria-label="إغلاق">✕</button>
+    <h3 id="editorTitle">عمل جديد</h3>
+    <form id="editorForm">
+      <div class="row2">
+        <label class="field">
+          <span>العنوان</span>
+          <input type="text" id="fTitle" maxlength="80" required placeholder="مثال: بوست عرض خصم">
+        </label>
+        <label class="field">
+          <span>التصنيف</span>
+          <input type="text" id="fCategory" maxlength="40" list="catList" placeholder="سوشيال ميديا">
+          <datalist id="catList"></datalist>
+        </label>
+      </div>
+      <label class="field">
+        <span>الوصف <em>(اختياري)</em></span>
+        <textarea id="fDesc" rows="3" maxlength="400" placeholder="سطر أو اتنين عن الفكرة أو العميل"></textarea>
+      </label>
+
+      <fieldset class="media-box">
+        <legend>الميديا</legend>
+        <div class="media-current" id="mediaCurrent"></div>
+        <label class="file-drop" id="fileDrop">
+          <input type="file" id="fFile" accept="image/*,video/*">
+          <span class="file-drop-text">ارفعي صورة أو فيديو من جهازك</span>
+          <span class="file-drop-hint" id="fileHint">صور بأي مقاس · فيديو لحد ٦٠ ميجا</span>
+        </label>
+        <div class="or"><span>أو</span></div>
+        <label class="field">
+          <span>لينك فيديو (يوتيوب / فيميو / إنستجرام / تيك توك)</span>
+          <input type="url" id="fLink" placeholder="https://www.youtube.com/watch?v=..." dir="ltr">
+        </label>
+        <label class="field" id="posterField" hidden>
+          <span>صورة الغلاف للفيديو <em>(اختياري)</em></span>
+          <input type="file" id="fPoster" accept="image/*">
+        </label>
+      </fieldset>
+
+      <label class="switch">
+        <input type="checkbox" id="fVisible" checked>
+        <span>ظاهر في الموقع</span>
+      </label>
+
+      <p class="form-error" id="editorError" hidden></p>
+      <div class="sheet-actions">
+        <button class="btn btn-solid" type="submit" id="saveBtn">حفظ</button>
+        <button class="btn btn-ghost" type="button" data-close-editor>إلغاء</button>
+        <button class="btn btn-danger" type="button" id="deleteBtn" hidden>حذف العمل</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== Site editor ===== -->
+<div class="overlay" id="siteOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="siteTitle">
+    <button class="sheet-x" type="button" data-close-site aria-label="إغلاق">✕</button>
+    <h3 id="siteTitle">بيانات الصفحة</h3>
+    <form id="siteForm">
+      <label class="field">
+        <span>سطر تحت الاسم</span>
+        <input type="text" id="sHeroSub" maxlength="140">
+      </label>
+      <label class="field">
+        <span>كلام «عني»</span>
+        <textarea id="sAbout" rows="5" maxlength="800"></textarea>
+      </label>
+      <div class="row2">
+        <label class="field">
+          <span>إيميل</span>
+          <input type="email" id="sEmail" dir="ltr" placeholder="you@example.com">
+        </label>
+        <label class="field">
+          <span>رقم واتساب</span>
+          <input type="tel" id="sPhone" dir="ltr" placeholder="+20 1xx xxx xxxx">
+        </label>
+      </div>
+      <p class="form-error" id="siteError" hidden></p>
+      <div class="sheet-actions">
+        <button class="btn btn-solid" type="submit">حفظ</button>
+        <button class="btn btn-ghost" type="button" data-close-site>إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== Social editor ===== -->
+<div class="overlay" id="socialOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="socialTitle">
+    <button class="sheet-x" type="button" data-close-social aria-label="إغلاق">✕</button>
+    <h3 id="socialTitle">روابط التواصل</h3>
+    <p class="sheet-sub">أي لينك تضيفيه هنا بيظهر على الموقع على طول.</p>
+    <div class="social-list" id="socialList"></div>
+    <form id="socialForm" class="social-add">
+      <label class="field">
+        <span>اسم المنصة</span>
+        <input type="text" id="soLabel" maxlength="30" placeholder="إنستجرام">
+      </label>
+      <label class="field">
+        <span>اللينك</span>
+        <input type="url" id="soUrl" dir="ltr" placeholder="https://instagram.com/..." required>
+      </label>
+      <button class="btn btn-solid btn-block" type="submit">إضافة رابط</button>
+    </form>
+    <p class="form-error" id="socialError" hidden></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="assets/supabase.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
