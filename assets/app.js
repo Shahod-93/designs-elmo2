@@ -217,7 +217,7 @@
         '<button class="ctool" data-act="up" data-id="' + p.id + '" title="تحريك لأعلى" ' + (i === 0 ? 'disabled' : '') + '>↑</button>' +
         '<button class="ctool" data-act="down" data-id="' + p.id + '" title="تحريك لأسفل" ' + (i === list.length - 1 ? 'disabled' : '') + '>↓</button>' +
         '<button class="ctool" data-act="edit" data-id="' + p.id + '" title="تعديل">✎</button>' +
-        '<button class="ctool" data-act="visible" data-id="' + p.id + '" title="' + (p.visible === false ? 'إظهار' : 'إخفاء') + '">' + (p.visible === false ? '◌' : '◉') + '</button>' +
+        '<button class="ctool" data-act="visible" data-id="' + p.id + '" title="' + (p.visible === false ? 'إظهار في الصفحة' : 'إخفاء من الصفحة') + '">' + (p.visible === false ? '◌' : '◉') + '</button>' +
         '<button class="ctool" data-act="del" data-id="' + p.id + '" title="حذف">🗑</button>' +
         '</div>') : '';
       return '<article class="card' + (p.visible === false ? ' hidden-item' : '') + '" data-id="' + p.id + '" data-index="' + i + '">' +

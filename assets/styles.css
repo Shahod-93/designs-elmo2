@@ -281,7 +281,7 @@ body.editing .topbar{inset-block-start:52px}
 .ctool[disabled]{opacity:.35;cursor:default}
 .card.hidden-item{opacity:.45}
 .card.hidden-item .card-media::after{
-  content:"مخفي";position:absolute;inset-block-start:10px;inset-inline-start:10px;
+  content:"مخفي من الصفحة";position:absolute;inset-block-start:10px;inset-inline-start:10px;
   background:rgba(11,11,12,.8);color:#fff;font-size:11px;padding:3px 9px;border-radius:999px;
 }
 
