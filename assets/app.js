@@ -167,10 +167,11 @@
     if (s.email) {
       actions.push('<a class="btn btn-ghost" href="mailto:' + esc(s.email) + '">إيميل</a>');
     }
-    if (!actions.length) {
-      actions.push('<a class="btn btn-solid" href="#work">شوف الأعمال</a>');
-    }
     $('#contactActions').innerHTML = actions.join('');
+
+    // hide the contact section until there is something to contact with
+    const contactSection = document.getElementById('contact');
+    if (contactSection) contactSection.hidden = (!actions.length && !state.social.length);
 
     // socials
     const holder = $('#socials');
