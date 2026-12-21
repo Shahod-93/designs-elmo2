@@ -453,18 +453,19 @@
           patch.embed_url = null;
         } else {
           btn.textContent = 'جاري رفع الصورة…';
-          const ext = fileExt(file) === 'png' ? 'png' : 'jpg';
-          const path = 'media/' + uid() + '.' + fileExt(file);
           patch.kind = 'image';
-          patch.image_url = await uploadBlob(path, file, file.type);
           patch.video_url = null;
           patch.embed_url = null;
           const disp = await makeDisplay(file, 1400, 0.85);
           if (disp) {
-            const dpath = 'media/' + uid() + '-d.' + ext;
-            const durl = await uploadBlob(dpath, disp, 'image/jpeg');
-            patch.image_url = durl;                      // grid version
-            patch.image_full_url = await uploadBlob('media/' + uid() + '-full.' + ext, file, file.type);
+            // one lighter copy for the grid, the untouched original for the big view
+            const durl = await uploadBlob('media/' + uid() + '-d.jpg', disp, 'image/jpeg');
+            const fullUrl = await uploadBlob('media/' + uid() + '-full.' + fileExt(file), file, file.type);
+            patch.image_url = durl;
+            patch.image_full_url = fullUrl;
+          } else {
+            patch.image_url = await uploadBlob('media/' + uid() + '.' + fileExt(file), file, file.type);
+            patch.image_full_url = null;
           }
         }
       } else if (link) {
@@ -482,6 +483,15 @@
       if (p) {
         const { error } = await sb.from('pf_projects').update(patch).eq('id', p.id);
         if (error) throw error;
+        // free the files this project no longer points at
+        const stale = [];
+        ['image_url', 'image_full_url', 'video_url'].forEach((k) => {
+          if (k in patch && p[k] && p[k] !== patch[k] && isStorage(p[k])) stale.push(p[k]);
+        });
+        const stalePaths = stale
+          .map((u) => decodeURIComponent(u.split('/object/public/' + BUCKET + '/')[1] || ''))
+          .filter(Boolean);
+        if (stalePaths.length) await sb.storage.from(BUCKET).remove(stalePaths);
       } else {
         const maxOrder = state.projects.reduce((m, x) => Math.max(m, x.sort_order || 0), 0);
         patch.sort_order = maxOrder + 10;
