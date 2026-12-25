@@ -152,17 +152,18 @@
 
   function renderSite() {
     const s = state.site || {};
-    if (s.hero_sub) $('#heroSub').textContent = s.hero_sub;
-    if (s.about) $('#aboutText').textContent = s.about;
+    if (s.hero_sub && !$('#heroSub').hasAttribute('data-fixed')) $('#heroSub').textContent = s.hero_sub;
+    if (s.about && !$('#aboutText').hasAttribute('data-fixed')) $('#aboutText').textContent = s.about;
     $('#year').textContent = new Date().getFullYear();
-    document.title = (s.hero_title || 'Designs Elmo2') + ' — تصميم جرافيك وسوشيال ميديا';
+    document.title = (s.hero_title || 'Designs Elmo2') + ' — استوديو مونتاج وتصميم';
 
     // contact buttons
     const actions = [];
-    const phone = (s.phone || '').replace(/[^\d+]/g, '');
+    const phone = (s.phone || '').replace(/[^\d+]/g, '') || '201212831807';
+    const waMsg = encodeURIComponent('مرحباً، شفت موقع Designs Elmo2 وعايز أعرف أكتر عن باقة النمو: 8 ريلز في الشهر بـ1,200 ريال.');
     if (phone) {
-      const wa = 'https://wa.me/' + phone.replace(/^\+/, '');
-      actions.push('<a class="btn btn-solid" href="' + esc(wa) + '" target="_blank" rel="noopener">واتساب</a>');
+      const wa = 'https://wa.me/' + phone.replace(/^\+/, '') + '?text=' + waMsg;
+      actions.push('<a class="btn btn-solid" href="' + esc(wa) + '" target="_blank" rel="noopener">كلّمنا على واتساب</a>');
     }
     if (s.email) {
       actions.push('<a class="btn btn-ghost" href="mailto:' + esc(s.email) + '">إيميل</a>');
