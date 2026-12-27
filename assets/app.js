@@ -40,8 +40,16 @@
   }
 
   // Grid-sized version of a stored image (keeps the original untouched).
+  // Optimized local copies of the studio's own design work (media/design/<name>).
+  const LOCAL_DESIGN = {
+    'w02-d.jpg': 1, 'w03-d.jpg': 1, 'w04-d.jpg': 1, 'w05-d.jpg': 1, 'w06-d.jpg': 1,
+    'w07-d.jpg': 1, 'w08-d.jpg': 1, 'w09-d.jpg': 1, 'w10-d.jpg': 1, 'w11-d.jpg': 1
+  };
+
   function displaySrc(url, width) {
     if (!url) return '';
+    const m = /\/portfolio\/works\/([\w.-]+)$/.exec(url);
+    if (m && LOCAL_DESIGN[m[1]]) return 'media/design/' + m[1];
     if (!USE_TRANSFORM || !isStorage(url)) return url;
     return url.replace('/storage/v1/object/public/', '/storage/v1/render/image/public/') +
       '?width=' + (width || 900) + '&quality=82&resize=contain';
@@ -194,7 +202,7 @@
       const em = parseEmbed(p.embed_url);
       const thumb = p.image_url || (em && em.thumb) || '';
       if (thumb) {
-        return '<img src="' + esc(displaySrc(thumb, 900)) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async">' +
+        return '<img src="' + esc(displaySrc(thumb, 900)) + '" alt="' + esc(p.title) + '" decoding="async">' +
           '<span class="card-play">' + playIcon() + (em ? em.label : 'فيديو') + '</span>';
       }
       return '<div class="card-placeholder" style="aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(135deg,#1a1a1d,#2a2a2f);color:#f6f3ec;font-weight:700">' +
@@ -204,7 +212,7 @@
       return '<video src="' + esc(p.video_url) + '"' + (p.image_url ? ' poster="' + esc(p.image_url) + '"' : '') +
         ' preload="metadata" muted playsinline loop></video><span class="card-play">' + playIcon() + 'فيديو</span>';
     }
-    return '<img src="' + esc(displaySrc(p.image_url, 900)) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async">';
+    return '<img src="' + esc(displaySrc(p.image_url, 900)) + '" alt="' + esc(p.title) + '" decoding="async">';
   }
 
   function renderGallery() {
