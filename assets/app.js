@@ -45,6 +45,8 @@
     'w02-d.jpg': 1, 'w03-d.jpg': 1, 'w04-d.jpg': 1, 'w05-d.jpg': 1, 'w06-d.jpg': 1,
     'w07-d.jpg': 1, 'w08-d.jpg': 1, 'w09-d.jpg': 1, 'w10-d.jpg': 1, 'w11-d.jpg': 1
   };
+  // Pieces whose own artwork carries someone else's phone number / QR, so they stay out of the page.
+  const HIDDEN_WORK = { 'w10-d.jpg': 1 };
 
   function displaySrc(url, width) {
     if (!url) return '';
@@ -154,8 +156,13 @@
 
   /* ---------------- render ---------------- */
 
+  function hiddenByFile(p) {
+    const m = /\/portfolio\/works\/([\w.-]+)$/.exec(p.image_url || '');
+    return !!(m && HIDDEN_WORK[m[1]]);
+  }
+
   function visibleProjects() {
-    return state.projects.filter((x) => state.editing || x.visible !== false);
+    return state.projects.filter((x) => state.editing || (x.visible !== false && !hiddenByFile(x)));
   }
 
   function renderSite() {
